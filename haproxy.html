@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Haute disponibilité web avec HAProxy et Keepalived — Arthur CRIERE</title>
+    <meta name="description" content="Projet 23 : répartition de charge HAProxy, adresse IP virtuelle Keepalived, HTTPS et réplication MySQL sur quatre machines Debian 13." />
+    <link rel="canonical" href="https://vmbr0.github.io/Portfolio-SIO-2026-CRIERE-ARTHUR/haproxy.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content="Portfolio d’Arthur CRIERE" />
+    <meta property="og:title" content="Haute disponibilité web avec HAProxy et Keepalived — Arthur CRIERE" />
+    <meta property="og:description" content="Projet 23 : répartition de charge HAProxy, adresse IP virtuelle Keepalived, HTTPS et réplication MySQL sur quatre machines Debian 13." />
+    <meta property="og:url" content="https://vmbr0.github.io/Portfolio-SIO-2026-CRIERE-ARTHUR/haproxy.html" />
+    <meta property="og:image" content="https://vmbr0.github.io/Portfolio-SIO-2026-CRIERE-ARTHUR/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0a0e13" />
+    <link rel="icon" href="icon.svg" />
+    <script>matchMedia("(prefers-reduced-motion: reduce)").matches||(document.documentElement.classList.add("preload"),setTimeout(()=>document.documentElement.classList.remove("preload"),2500))</script>
+    <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="schema-projets.css" />
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://vmbr0.github.io/Portfolio-SIO-2026-CRIERE-ARTHUR/"}, {"@type": "ListItem", "position": 2, "name": "Haute disponibilité web avec HAProxy et Keepalived", "item": "https://vmbr0.github.io/Portfolio-SIO-2026-CRIERE-ARTHUR/haproxy.html"}]}</script>
+  </head>
+  <body class="page-detail">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+<symbol id="i-out" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5zM3 13l9 5 9-5M3 17l9 5 9-5"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></symbol>
+<symbol id="i-git" viewBox="0 0 24 24"><path d="M6 3v12M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 9a9 9 0 0 1-9 9"/></symbol>
+<symbol id="i-top" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+</svg>
+    <a class="skip" href="#main">Aller au contenu</a>
+    <header class="site-header">
+      <div class="bar">
+        <a class="brand" href="index.html" aria-label="Arthur CRIERE, accueil"><span class="brand-mark" aria-hidden="true">AC</span><span class="brand-name">Arthur CRIERE<small>BTS SIO · SISR</small></span></a>
+        <nav class="site-nav" aria-label="Navigation principale"><a href="index.html#projets">Projets</a><a href="index.html#competences">Compétences</a><a href="index.html#parcours">Parcours</a><a href="veille.html">Veille</a></nav>
+        <a class="btn btn-sm" href="index.html#dossier">Dossier E5 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="progress" aria-hidden="true"></div>
+    </header>
+    <main id="main">
+      <section class="detail-hero">
+        <a class="backlink" href="index.html#projets"><svg class="ico" aria-hidden="true"><use href="#i-arrow-left"/></svg> Tous les projets</a>
+        <h1 class="nameplate" style="view-transition-name: project-title" data-split>Haute disponibilité web : HAProxy et Keepalived<span class="dot">.</span></h1>
+        <p class="lede" data-intro>Répartir les requêtes entre deux serveurs web et garder le service en ligne quand un répartiteur tombe en panne.</p>
+        <div class="detail-meta" data-intro><span class="type">Formation</span><span>Novembre 2026</span></div>
+        <div data-intro><ul class="chips"><li>Debian 13</li><li>HAProxy</li><li>Keepalived</li><li>Apache</li><li>HTTPS</li><li>BIND9</li><li>MySQL</li></ul></div>
+      </section>
+      <div class="detail-body">
+        <figure class="lab lab-ha" data-mode="0" data-reveal-lab="">
+<figcaption><strong>Une adresse, deux répartiteurs, deux serveurs</strong><span class="lab-tag">Simulation interactive</span></figcaption>
+<div class="lab-screen">
+<svg aria-label="Client, adresse IP virtuelle, deux HAProxy et deux serveurs web" class="wan" role="img" viewBox="0 0 348 157">
+<path class="circuit" d="M38 78 L150 36"/><path class="circuit" d="M38 78 L150 120"/>
+<path class="circuit" d="M150 36 L300 36"/><path class="circuit" d="M150 36 L300 120"/>
+<path class="circuit" d="M150 120 L300 36"/><path class="circuit" d="M150 120 L300 120"/>
+<path class="dash c0 c2" d="M38 78 L150 36"/><path class="dash c0 c2" d="M150 36 L300 36"/><path class="dash c0" d="M150 36 L300 120"/>
+<path class="dash c1" d="M38 78 L150 120"/><path class="dash c1" d="M150 120 L300 36"/><path class="dash c1" d="M150 120 L300 120"/>
+<g class="router" transform="translate(38 78)"><rect height="28" rx="6" width="56" x="-28" y="-14"/><text text-anchor="middle" y="4">Client</text></g>
+<g class="router hot0 hot2 dim1" transform="translate(150 36)"><rect height="28" rx="6" width="80" x="-40" y="-14"/><text text-anchor="middle" y="4">HAPROXY1</text></g>
+<g class="router hot1" transform="translate(150 120)"><rect height="28" rx="6" width="80" x="-40" y="-14"/><text text-anchor="middle" y="4">HAPROXY2</text></g>
+<g class="router" transform="translate(300 36)"><rect height="28" rx="6" width="76" x="-38" y="-14"/><text text-anchor="middle" y="4">SERWEB1</text></g>
+<g class="router dim2" transform="translate(300 120)"><rect height="28" rx="6" width="76" x="-38" y="-14"/><text text-anchor="middle" y="4">SERWEB2</text></g>
+</svg>
+<div class="vip">IP virtuelle <b>192.168.4.104</b> <span class="when m0 m2">portée par HAPROXY1 (priorité 150)</span><span class="when m1">reprise par HAPROXY2 (priorité 100)</span></div>
+</div>
+<div aria-label="Une adresse, deux répartiteurs, deux serveurs" class="lab-controls" role="group">
+<button aria-pressed="true" data-mode="0" type="button">Fonctionnement normal</button><button aria-pressed="false" data-mode="1" type="button">Arrêter HAProxy sur HAPROXY1</button><button aria-pressed="false" data-mode="2" type="button">Couper Apache sur SERWEB2</button>
+</div>
+<p class="lab-readout" role="status">HAPROXY1 porte l’adresse virtuelle et répartit les requêtes en round-robin entre SERWEB1 et SERWEB2.</p>
+<script class="lab-states" type="application/json">
+["HAPROXY1 porte l’adresse virtuelle et répartit les requêtes en round-robin entre SERWEB1 et SERWEB2.",
+ "Keepalived passe HAPROXY1 en FAULT : HAPROXY2 devient MASTER, reprend 192.168.4.104 et le site SLAM répond toujours HTTP 200.",
+ "Le contrôle de santé marque SERWEB2 DOWN : HAProxy n’envoie plus les requêtes qu’à SERWEB1, puis le réintègre à son retour."]
+</script>
+</figure>
+        <div class="detailgrid">
+          <article class="prose" data-prose><h2>Contexte</h2><p>Ce projet prolonge les <a href="web-debian.html">serveurs web Debian</a> : il ajoute le HTTPS, la répartition de charge et la bascule automatique. Quatre machines Debian 13 tournent sous Hyper-V sur le réseau 192.168.4.0/24. SERWEB1 (.100) et SERWEB2 (.101) portent Apache, BIND9 et MySQL ; HAPROXY1 (.102) et HAPROXY2 (.103) répartissent les requêtes. L’adresse virtuelle 192.168.4.104 sert de point d’entrée unique pour HTTP, HTTPS et DNS.</p>
+<h2>Répartition de charge</h2><p>HAProxy 3.0 écoute sur le port 80 et répartit les requêtes en round-robin vers les deux serveurs, avec un contrôle de santé sur chacun. Pour le port 443, il travaille en mode TCP et transmet la connexion chiffrée à Apache. Le site SISR est servi en HTTPS avec un certificat généré par OpenSSL et protégé par une authentification Apache ; le site SLAM reste en HTTP. Les bases MySQL des deux serveurs sont répliquées dans les deux sens (GTID).</p>
+<h2>Bascule automatique</h2><p>Keepalived 2.3 gère l’adresse virtuelle en VRRP unicast : HAPROXY1 a la priorité 150, HAPROXY2 la priorité 100. Un script vérifie HAProxy toutes les deux secondes. Pour le test, j’ai arrêté HAProxy sur HAPROXY1 : Keepalived est passé en FAULT, HAPROXY2 est devenu MASTER et a repris 192.168.4.104, et le site SLAM a continué de répondre <strong>HTTP 200</strong> via l’adresse virtuelle.</p>
+<h2>Dépannage</h2><p>HAProxy refusait de démarrer sur le port 80 : Apache était encore actif sur HAPROXY1. J’ai désactivé ce service pour libérer le port. Ensuite, l’adresse virtuelle ne répondait pas aux requêtes DNS : la zone ecole.eni manquait sur les deux HAProxy. Je l’ai créée, puis vérifiée avec named-checkzone et dig.</p>
+<h2>Limites</h2><p>Le retour automatique de l’adresse virtuelle sur HAPROXY1 et la surveillance de BIND9 par Keepalived restent à valider. Des délais de résolution DNS observés depuis Windows ne sont pas encore expliqués.</p></article>
+          <aside class="side-card" data-reveal><h2>Compétences E5</h2><p class="skill"><span><strong>Gérer le patrimoine informatique</strong><br/>Inventaire et paramétrage des quatre machines virtuelles et de leurs adresses.</span></p><p class="skill"><span><strong>Répondre aux incidents et aux demandes d’assistance et d’évolution</strong><br/>Diagnostic du port 80 occupé et de la zone DNS absente sur les répartiteurs.</span></p><p class="skill"><span><strong>Travailler en mode projet</strong><br/>Déploiement par étapes, de SERWEB1 aux tests de panne.</span></p><p class="skill"><span><strong>Mettre à disposition des utilisateurs un service informatique</strong><br/>Publication des sites SISR et SLAM derrière une adresse virtuelle haute disponibilité.</span></p><h2>Documents du dossier E5</h2><a class="doc" data-reveal="" href="https://drive.google.com/file/d/1FTKsokJCgRzSEXyzylNfI_1Nh6EJCBmh/view?usp=sharing" rel="noopener" target="_blank"><span class="doc-ico"><svg class="ico" aria-hidden="true"><use href="#i-file"/></svg></span><span>Compte rendu du projet 23<span class="doc-kind">Google Drive<span class="sr"> (nouvel onglet)</span></span></span><span class="go"><svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></span></a></aside>
+        </div>
+        <nav class="pager" aria-label="Autres réalisations"><a class="prev" href="web-debian.html"><span class="dir"><svg class="ico" aria-hidden="true"><use href="#i-arrow-left"/></svg> Réalisation précédente</span><strong>Serveurs web Debian et réplication MySQL</strong></a><a class="next" href="supervision.html"><span class="dir">Réalisation suivante <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span><strong>Supervision avec SNMP et PRTG</strong></a></nav>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p class="footer-name nameplate" aria-hidden="true">Arthur CRIERE</p>
+        <div class="footer-row">
+          <p>Arthur CRIERE · BTS SIO option SISR · Lycée Robert-Schuman, Metz · Session 2027</p>
+          <div class="footer-links">
+            <a href="https://github.com/vmbr0" rel="me"><svg class="ico" aria-hidden="true"><use href="#i-git"/></svg> GitHub</a>
+            <a href="index.html#dossier"><svg class="ico" aria-hidden="true"><use href="#i-file"/></svg> Dossier E5</a>
+            <a href="#main" data-top><svg class="ico" aria-hidden="true"><use href="#i-top"/></svg> Haut de page</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <script src="assets/vendor/gsap.min.js" defer></script>
+    <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+    <script src="assets/vendor/SplitText.min.js" defer></script>
+    <script src="assets/vendor/lenis.min.js" defer></script>
+    <script src="main.js" defer></script>
+    <script src="schema-projets.js" defer></script>
+  </body>
+</html>

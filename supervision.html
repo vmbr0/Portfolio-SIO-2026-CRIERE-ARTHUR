@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Supervision réseau avec SNMP et PRTG — Arthur CRIERE</title>
+    <meta name="description" content="Projet 24 : agent SNMP sous Windows, requêtes MIB, analyse des trames avec Wireshark et supervision d’un poste avec PRTG Network Monitor." />
+    <link rel="canonical" href="https://vmbr0.github.io/Portfolio-SIO-2026-CRIERE-ARTHUR/supervision.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content="Portfolio d’Arthur CRIERE" />
+    <meta property="og:title" content="Supervision réseau avec SNMP et PRTG — Arthur CRIERE" />
+    <meta property="og:description" content="Projet 24 : agent SNMP sous Windows, requêtes MIB, analyse des trames avec Wireshark et supervision d’un poste avec PRTG Network Monitor." />
+    <meta property="og:url" content="https://vmbr0.github.io/Portfolio-SIO-2026-CRIERE-ARTHUR/supervision.html" />
+    <meta property="og:image" content="https://vmbr0.github.io/Portfolio-SIO-2026-CRIERE-ARTHUR/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0a0e13" />
+    <link rel="icon" href="icon.svg" />
+    <script>matchMedia("(prefers-reduced-motion: reduce)").matches||(document.documentElement.classList.add("preload"),setTimeout(()=>document.documentElement.classList.remove("preload"),2500))</script>
+    <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="schema-projets.css" />
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://vmbr0.github.io/Portfolio-SIO-2026-CRIERE-ARTHUR/"}, {"@type": "ListItem", "position": 2, "name": "Supervision avec SNMP et PRTG", "item": "https://vmbr0.github.io/Portfolio-SIO-2026-CRIERE-ARTHUR/supervision.html"}]}</script>
+  </head>
+  <body class="page-detail">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+<symbol id="i-out" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5zM3 13l9 5 9-5M3 17l9 5 9-5"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></symbol>
+<symbol id="i-git" viewBox="0 0 24 24"><path d="M6 3v12M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 9a9 9 0 0 1-9 9"/></symbol>
+<symbol id="i-top" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+</svg>
+    <a class="skip" href="#main">Aller au contenu</a>
+    <header class="site-header">
+      <div class="bar">
+        <a class="brand" href="index.html" aria-label="Arthur CRIERE, accueil"><span class="brand-mark" aria-hidden="true">AC</span><span class="brand-name">Arthur CRIERE<small>BTS SIO · SISR</small></span></a>
+        <nav class="site-nav" aria-label="Navigation principale"><a href="index.html#projets">Projets</a><a href="index.html#competences">Compétences</a><a href="index.html#parcours">Parcours</a><a href="veille.html">Veille</a></nav>
+        <a class="btn btn-sm" href="index.html#dossier">Dossier E5 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="progress" aria-hidden="true"></div>
+    </header>
+    <main id="main">
+      <section class="detail-hero">
+        <a class="backlink" href="index.html#projets"><svg class="ico" aria-hidden="true"><use href="#i-arrow-left"/></svg> Tous les projets</a>
+        <h1 class="nameplate" style="view-transition-name: project-title" data-split>Supervision avec SNMP et PRTG<span class="dot">.</span></h1>
+        <p class="lede" data-intro>Interroger un poste Windows en SNMP, comprendre ce qui circule sur le réseau, puis le surveiller dans PRTG.</p>
+        <div class="detail-meta" data-intro><span class="type">Formation</span><span>Décembre 2026</span></div>
+        <div data-intro><ul class="chips"><li>SNMP</li><li>PRTG</li><li>Wireshark</li><li>MIB Browser</li><li>Windows 10</li></ul></div>
+      </section>
+      <div class="detail-body">
+        <figure class="lab lab-snmp" data-mode="0" data-reveal-lab="">
+<figcaption><strong>Interroger un agent SNMP</strong><span class="lab-tag">Simulation interactive</span></figcaption>
+<div class="lab-screen">
+<svg aria-label="Gestionnaire SNMP et agent Windows 10" class="wan" role="img" viewBox="0 0 348 157">
+<path class="circuit" d="M96 58 L252 58"/><path class="circuit" d="M252 100 L96 100"/>
+<path class="dash c0 c1" d="M96 58 L252 58"/><path class="dash c0 c1" d="M252 100 L96 100"/>
+<path class="circuit" d="M96 136 L252 136"/><path class="dash c2" d="M96 136 L252 136"/>
+<g class="router hot0 hot1" transform="translate(58 78)"><rect height="40" rx="6" width="80" x="-40" y="-20"/><text text-anchor="middle" y="-2">MIB</text><text text-anchor="middle" y="12">Browser</text></g>
+<g class="router hot2" transform="translate(58 136)"><rect height="28" rx="6" width="80" x="-40" y="-14"/><text text-anchor="middle" y="4">PRTG</text></g>
+<g class="router" transform="translate(290 96)"><rect height="76" rx="6" width="80" x="-40" y="-38"/><text text-anchor="middle" y="-6">Windows 10</text><text text-anchor="middle" y="10">agent SNMP</text></g>
+<text class="lab-label" x="174" y="50" text-anchor="middle">requête · UDP 161</text><text class="lab-label" x="174" y="114" text-anchor="middle">réponse</text>
+</svg>
+<div class="vip"><span class="when m0">GET .1.3.6.1.2.1.1.5.0 → sysName = <b>DESKTOP-RFUG13E</b></span><span class="when m1">WALK système → sysDescr, sysContact, sysLocation… <b>ifNumber = 9</b></span><span class="when m2">Capteur Ping · délai 5 s · 32 octets → <b>OK</b></span></div>
+</div>
+<div aria-label="Interroger un agent SNMP" class="lab-controls" role="group">
+<button aria-pressed="true" data-mode="0" type="button">GET sysName</button><button aria-pressed="false" data-mode="1" type="button">WALK de la branche système</button><button aria-pressed="false" data-mode="2" type="button">Capteur Ping PRTG</button>
+</div>
+<p class="lab-readout" role="status">Une requête, une réponse : même request-id, port 161, communauté public envoyée en clair (SNMPv1).</p>
+<script class="lab-states" type="application/json">
+["Une requête, une réponse : même request-id, port 161, communauté public envoyée en clair (SNMPv1).",
+ "WALK enchaîne les GETNEXT et parcourt toute la branche : informations système puis interfaces réseau.",
+ "PRTG interroge le poste SIO à intervalle régulier ; le capteur Ping reste vert tant que la machine répond."]
+</script>
+</figure>
+        <div class="detailgrid">
+          <article class="prose" data-prose><h2>Contexte</h2><p>Le projet porte sur la supervision d’un poste Windows 10 (172.20.62.197) : activer son agent SNMP, lire et modifier ses informations, observer le protocole sur le réseau, puis surveiller la machine avec PRTG Network Monitor.</p>
+<h2>Agent SNMP et MIB</h2><p>La commande Add-WindowsCapability ne trouvait pas le service : j’ai activé SNMP depuis les fonctionnalités Windows, puis vérifié qu’il était démarré. J’ai ajouté la communauté public en lecture seule. Avec iReasoning MIB Browser, une requête GET sur sysName a renvoyé DESKTOP-RFUG13E. J’ai renseigné sysContact et sysLocation dans le registre (clé RFC1156Agent), puis vérifié les nouvelles valeurs par une nouvelle requête.</p>
+<p>Un GET sans l’instance .0 renvoie « No such name » ; GETNEXT et WALK permettent de parcourir la branche système jusqu’aux interfaces réseau (ifNumber = 9). Pour un switch Cisco, la table des adresses MAC se trouve dans la BRIDGE-MIB : dot1dTpFdbAddress, OID .1.3.6.1.2.1.17.4.3.1.1.</p>
+<h2>Analyse des trames</h2><p>La dernière version de Wireshark plantait sur la VM (erreur Qt6Gui.dll) : la version 3.6.24 a fonctionné. Chaque interrogation produit une requête et une réponse sur UDP, port 161, avec le même request-id. Les échanges capturés sont en SNMPv1 et la communauté circule en clair : en production, il faut limiter les hôtes autorisés et préférer SNMPv3.</p>
+<h2>Supervision avec PRTG</h2><p>J’ai installé PRTG 22.4 et ajouté le poste SIO. La découverte automatique a créé les capteurs (disponibilité, processeur, mémoire, disque, HTTP), puis j’ai ajouté un capteur Ping (délai de 5 secondes, paquets de 32 octets) : il est passé au vert.</p>
+<h2>Suite du projet</h2><p>La supervision du commutateur et du routeur, les capteurs HTTP, MySQL, port 443 et WMI, ainsi que les alertes par mail restent à réaliser.</p></article>
+          <aside class="side-card" data-reveal><h2>Compétences E5</h2><p class="skill"><span><strong>Gérer le patrimoine informatique</strong><br/>Supervision de l’état d’un poste et de ses ressources pour vérifier la continuité du service.</span></p><p class="skill"><span><strong>Mettre à disposition des utilisateurs un service informatique</strong><br/>Déploiement et paramétrage de l’agent SNMP et de la console PRTG.</span></p><h2>Documents du dossier E5</h2><a class="doc" data-reveal="" href="https://drive.google.com/file/d/1PUD5kICnErclJW3ByqsiH_UxJ_Y5tFbX/view?usp=sharing" rel="noopener" target="_blank"><span class="doc-ico"><svg class="ico" aria-hidden="true"><use href="#i-file"/></svg></span><span>Compte rendu du projet 24<span class="doc-kind">Google Drive<span class="sr"> (nouvel onglet)</span></span></span><span class="go"><svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></span></a></aside>
+        </div>
+        <nav class="pager" aria-label="Autres réalisations"><a class="prev" href="haproxy.html"><span class="dir"><svg class="ico" aria-hidden="true"><use href="#i-arrow-left"/></svg> Réalisation précédente</span><strong>Haute disponibilité web : HAProxy et Keepalived</strong></a><span></span></nav>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p class="footer-name nameplate" aria-hidden="true">Arthur CRIERE</p>
+        <div class="footer-row">
+          <p>Arthur CRIERE · BTS SIO option SISR · Lycée Robert-Schuman, Metz · Session 2027</p>
+          <div class="footer-links">
+            <a href="https://github.com/vmbr0" rel="me"><svg class="ico" aria-hidden="true"><use href="#i-git"/></svg> GitHub</a>
+            <a href="index.html#dossier"><svg class="ico" aria-hidden="true"><use href="#i-file"/></svg> Dossier E5</a>
+            <a href="#main" data-top><svg class="ico" aria-hidden="true"><use href="#i-top"/></svg> Haut de page</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <script src="assets/vendor/gsap.min.js" defer></script>
+    <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+    <script src="assets/vendor/SplitText.min.js" defer></script>
+    <script src="assets/vendor/lenis.min.js" defer></script>
+    <script src="main.js" defer></script>
+    <script src="schema-projets.js" defer></script>
+  </body>
+</html>

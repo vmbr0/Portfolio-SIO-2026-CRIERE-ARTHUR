@@ -491,3 +491,34 @@
     transition: none !important;
   }
 }
+
+/* États communs : troisième scénario, nœuds actifs ou en panne */
+.lab[data-mode="2"] .dash.c2 {
+  opacity: 1;
+  animation: traffic 0.9s linear 4;
+}
+.lab[data-mode="0"] .hot0 rect,
+.lab[data-mode="1"] .hot1 rect,
+.lab[data-mode="2"] .hot2 rect {
+  stroke: var(--ink);
+  fill: #2a1a12;
+}
+.lab[data-mode="0"] .dim0,
+.lab[data-mode="1"] .dim1,
+.lab[data-mode="2"] .dim2 {
+  opacity: 0.35;
+}
+.lab .router {
+  transition: opacity 0.35s;
+}
+.lab .router rect {
+  transition: stroke 0.35s, fill 0.35s;
+}
+.lab-label {
+  fill: var(--dim);
+  font: 10px var(--mono, monospace);
+}
+.lab-ha .wan,
+.lab-snmp .wan {
+  overflow: visible;
+}
