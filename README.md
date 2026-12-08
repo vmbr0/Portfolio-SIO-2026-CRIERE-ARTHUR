@@ -8,12 +8,14 @@ Réalisations de formation et de stage, compétences du bloc 1, veille technolog
 
 | Élément | Rôle |
 |---|---|
-| `index.html` | Accueil : projets, tableau des compétences, parcours, veille, dossier E5 |
-| `*.html` | Une fiche par réalisation, plus `veille.html` |
-| `style.css` | Styles communs |
-| `schema-projets.css` / `schema-projets.js` | Simulations interactives des fiches projets |
-| `filtre.js`, `motion.js`, `transition.js` | Filtre des projets, animation de l'accueil, transitions entre pages |
+| `index.html` | Accueil : projets, compétences, parcours, veille, dossier E5 |
+| `*.html` | Une fiche par réalisation, `veille.html`, `404.html` |
+| `style.css` | Styles communs (variables, composants, animations CSS) |
+| `main.js` | Animations (GSAP, ScrollTrigger, SplitText, Lenis), filtre, aperçu des projets, rail de navigation |
+| `schema-projets.css` / `schema-projets.js` | Simulations interactives des fiches |
+| `assets/fonts/`, `assets/vendor/` | Polices Archivo et JetBrains Mono, bibliothèques JavaScript (aucune dépendance externe) |
 | `docs/` | Justificatifs PDF du dossier E5 (voir `docs/LISEZMOI.md`) |
-| `og-image.png` | Aperçu affiché lors d'un partage du lien |
+| `sitemap.xml`, `og-image.png` | Référencement et aperçu de partage |
+| `PRODUCT.md`, `DESIGN.md` | Contexte du produit et système visuel |
 
-Site statique publié avec GitHub Pages, sans dépendance ni étape de compilation.
+Site statique publié avec GitHub Pages, sans étape de compilation.

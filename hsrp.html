@@ -16,111 +16,132 @@
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#10151b" />
+    <meta name="theme-color" content="#0a0e13" />
     <link rel="icon" href="icon.svg" />
+    <script>matchMedia("(prefers-reduced-motion: reduce)").matches||(document.documentElement.classList.add("preload"),setTimeout(()=>document.documentElement.classList.remove("preload"),2500))</script>
+    <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="schema-projets.css" />
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://vmbr0.github.io/Portfolio-SIO-2026-CRIERE-ARTHUR/"}, {"@type": "ListItem", "position": 2, "name": "Continuité réseau avec HSRP et RIPv2", "item": "https://vmbr0.github.io/Portfolio-SIO-2026-CRIERE-ARTHUR/hsrp.html"}]}</script>
   </head>
-  <body>
+  <body class="page-detail">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+<symbol id="i-out" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5zM3 13l9 5 9-5M3 17l9 5 9-5"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></symbol>
+<symbol id="i-git" viewBox="0 0 24 24"><path d="M6 3v12M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 9a9 9 0 0 1-9 9"/></symbol>
+<symbol id="i-top" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+</svg>
     <a class="skip" href="#main">Aller au contenu</a>
-    <header>
+    <header class="site-header">
       <div class="bar">
-        <a class="brand" href="index.html" aria-label="Arthur CRIERE, accueil"
-          ><b>AC<span>.</span></b
-          ><i></i>Portfolio</a
-        >
-        <nav aria-label="Navigation principale">
-          <a href="index.html#projets">Projets</a><a href="index.html#competences">Compétences</a
-          ><a href="index.html#parcours">Parcours</a><a href="veille.html">Veille</a>
-        </nav>
-        <a class="dossier" href="index.html#dossier">Dossier E5</a>
+        <a class="brand" href="index.html" aria-label="Arthur CRIERE, accueil"><span class="brand-mark" aria-hidden="true">AC</span><span class="brand-name">Arthur CRIERE<small>BTS SIO · SISR</small></span></a>
+        <nav class="site-nav" aria-label="Navigation principale"><a href="index.html#projets">Projets</a><a href="index.html#competences">Compétences</a><a href="index.html#parcours">Parcours</a><a href="veille.html">Veille</a></nav>
+        <a class="btn btn-sm" href="index.html#dossier">Dossier E5 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
+      <div class="progress" aria-hidden="true"></div>
     </header>
-    <main class="detail" id="main">
-      <a class="backlink" href="index.html#projets">‹ Tous les projets</a>
-      <div class="eyebrow"><i></i>FORMATION · 2026</div>
-      <h1>Continuité réseau avec HSRP et RIPv2<span>.</span></h1>
-      <p class="lead">Tester le basculement d’une passerelle entre une filiale et son siège.</p>
-      <div class="tags">HSRP · RIPv2</div>
-      <figure class="lab lab-hsrp" data-mode="0">
-        <figcaption><small>SIMULATION INTERACTIVE</small><strong>Deux routes, une seule passerelle</strong></figcaption>
-        <div class="lab-screen">
-          <svg class="wan" viewBox="0 0 348 157" aria-label="Deux circuits entre la filiale et le siège" role="img">
-            <path class="circuit c0" d="M48 78 L172 39 L298 78" />
-            <path class="dash c0" d="M48 78 L172 39 L298 78" />
-            <path class="circuit c1" d="M48 78 L172 116 L298 78" />
-            <path class="dash c1" d="M48 78 L172 116 L298 78" />
-            <g transform="translate(48 78)" class="router r0">
-              <rect x="-32" y="-14" width="64" height="28" rx="6" />
-              <text text-anchor="middle" y="4">Filiale</text>
-            </g>
-            <g transform="translate(172 39)" class="router r1">
-              <rect x="-32" y="-14" width="64" height="28" rx="6" />
-              <text text-anchor="middle" y="4">Principal</text>
-            </g>
-            <g transform="translate(172 116)" class="router r2">
-              <rect x="-32" y="-14" width="64" height="28" rx="6" />
-              <text text-anchor="middle" y="4">Secours</text>
-            </g>
-            <g transform="translate(298 78)" class="router r3">
-              <rect x="-32" y="-14" width="64" height="28" rx="6" />
-              <text text-anchor="middle" y="4">Siège</text>
-            </g>
-          </svg>
-          <div class="vip">Passerelle virtuelle <b>192.168.200.1</b></div>
-        </div>
-        <div class="lab-controls" role="group" aria-label="Deux routes, une seule passerelle">
-          <button type="button" data-mode="0" aria-pressed="true">Routeur principal actif</button
-          ><button type="button" data-mode="1" aria-pressed="false">Couper le principal</button>
-        </div>
-        <p class="lab-readout" role="status">Les paquets passent par le principal. Le second routeur est en veille.</p>
-        <script type="application/json" class="lab-states">
+    <main id="main">
+      <section class="detail-hero">
+        <a class="backlink" href="index.html#projets"><svg class="ico" aria-hidden="true"><use href="#i-arrow-left"/></svg> Tous les projets</a>
+        <h1 class="nameplate" style="view-transition-name: project-title" data-split>Continuité réseau avec HSRP et RIPv2<span class="dot">.</span></h1>
+        <p class="lede" data-intro>Tester le basculement d’une passerelle entre une filiale et son siège.</p>
+        <div class="detail-meta" data-intro><span class="type">Formation</span><span>2026</span></div>
+        <div data-intro><ul class="chips"><li>HSRP</li><li>RIPv2</li></ul></div>
+      </section>
+      <div class="detail-body">
+        <figure class="lab lab-hsrp" data-mode="0" data-reveal-lab="">
+<figcaption><strong>Deux routes, une seule passerelle</strong><span class="lab-tag">Simulation interactive</span></figcaption>
+<div class="lab-screen">
+<svg aria-label="Deux circuits entre la filiale et le siège" class="wan" role="img" viewbox="0 0 348 157">
+<path class="circuit c0" d="M48 78 L172 39 L298 78"></path>
+<path class="dash c0" d="M48 78 L172 39 L298 78"></path>
+<path class="circuit c1" d="M48 78 L172 116 L298 78"></path>
+<path class="dash c1" d="M48 78 L172 116 L298 78"></path>
+<g class="router r0" transform="translate(48 78)">
+<rect height="28" rx="6" width="64" x="-32" y="-14"></rect>
+<text text-anchor="middle" y="4">Filiale</text>
+</g>
+<g class="router r1" transform="translate(172 39)">
+<rect height="28" rx="6" width="64" x="-32" y="-14"></rect>
+<text text-anchor="middle" y="4">Principal</text>
+</g>
+<g class="router r2" transform="translate(172 116)">
+<rect height="28" rx="6" width="64" x="-32" y="-14"></rect>
+<text text-anchor="middle" y="4">Secours</text>
+</g>
+<g class="router r3" transform="translate(298 78)">
+<rect height="28" rx="6" width="64" x="-32" y="-14"></rect>
+<text text-anchor="middle" y="4">Siège</text>
+</g>
+</svg>
+<div class="vip">Passerelle virtuelle <b>192.168.200.1</b></div>
+</div>
+<div aria-label="Deux routes, une seule passerelle" class="lab-controls" role="group">
+<button aria-pressed="true" data-mode="0" type="button">Routeur principal actif</button><button aria-pressed="false" data-mode="1" type="button">Couper le principal</button>
+</div>
+<p class="lab-readout" role="status">Les paquets passent par le principal. Le second routeur est en veille.</p>
+<script class="lab-states" type="application/json">
           [
             "Les paquets passent par le principal. Le second routeur est en veille.",
             "Le secours reprend la passerelle virtuelle. RIPv2 permet au siège d’adapter sa route de retour."
           ]
         </script>
-      </figure>
-      <div class="detailgrid">
-        <div>
-          <h2>Contexte</h2>
-          <p>
+</figure>
+        <div class="detailgrid">
+          <article class="prose" data-prose><h2>Contexte</h2>
+<p>
             Deux routeurs partagent une adresse de passerelle virtuelle. RIPv2 annonce au siège le chemin vers le réseau
             de la filiale.
           </p>
-          <h2>Test de basculement</h2>
-          <p>
+<h2>Test de basculement</h2>
+<p>
             J’ai vérifié les rôles actif et secours, puis éteint le routeur principal. Le poste a conservé sa passerelle
             et le routeur de secours a repris le trafic.
           </p>
-          <h2>Résultat</h2>
-          <p>
+<h2>Résultat</h2>
+<p>
             Le ping vers le serveur a abouti. Les deux tracés de route du compte rendu montrent le changement de chemin
             après la panne.
-          </p>
-        </div>
-        <aside>
-          <h3>Compétences E5</h3>
-          <p class="skill">
-            <strong>Gérer le patrimoine informatique</strong><br />Vérification de la continuité du service lors de la
+          </p></article>
+          <aside class="side-card" data-reveal><h2>Compétences E5</h2>
+<p class="skill"><span>
+<strong>Gérer le patrimoine informatique</strong><br/>Vérification de la continuité du service lors de la
             perte du routeur actif.
-          </p>
-          <p class="skill">
-            <strong>Mettre à disposition des utilisateurs un service informatique</strong><br />Test de bout en bout
+          </span></p>
+<p class="skill"><span>
+<strong>Mettre à disposition des utilisateurs un service informatique</strong><br/>Test de bout en bout
             avant et après la bascule avec ping et tracert.
-          </p>
-          <h3>Documents du dossier E5</h3>
-          <a class="doc" href="docs/hsrp-compte-rendu.pdf" target="_blank" rel="noopener"
-            >Compte rendu et résultats des tests<span>PDF <span aria-hidden="true">↗</span></span></a
-          >
-        </aside>
+          </span></p>
+<h2>Documents du dossier E5</h2>
+<a class="doc" data-reveal="" href="docs/hsrp-compte-rendu.pdf" rel="noopener" target="_blank"><span class="doc-ico"><svg aria-hidden="true" class="ico"><use href="#i-file"></use></svg></span><span>Compte rendu et résultats des tests<span class="doc-kind">PDF<span class="sr"> (nouvel onglet)</span></span></span><span class="go"><svg aria-hidden="true" class="ico"><use href="#i-out"></use></svg></span></a></aside>
+        </div>
+        <nav class="pager" aria-label="Autres réalisations"><a class="prev" href="inventaire.html"><span class="dir"><svg class="ico" aria-hidden="true"><use href="#i-arrow-left"/></svg> Réalisation précédente</span><strong>Inventaire du parc informatique</strong></a><a class="next" href="hellmetz.html"><span class="dir">Réalisation suivante <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span><strong>Cadrage de l’infrastructure HellMetz</strong></a></nav>
       </div>
     </main>
-    <footer>
-      <span>Arthur CRIERE · <a href="https://github.com/vmbr0" rel="me">GitHub</a></span
-      ><span>BTS SIO · SISR &nbsp; / &nbsp; Session 2027</span>
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p class="footer-name nameplate" aria-hidden="true">Arthur CRIERE</p>
+        <div class="footer-row">
+          <p>Arthur CRIERE · BTS SIO option SISR · Lycée Robert-Schuman, Metz · Session 2027</p>
+          <div class="footer-links">
+            <a href="https://github.com/vmbr0" rel="me"><svg class="ico" aria-hidden="true"><use href="#i-git"/></svg> GitHub</a>
+            <a href="index.html#dossier"><svg class="ico" aria-hidden="true"><use href="#i-file"/></svg> Dossier E5</a>
+            <a href="#main" data-top><svg class="ico" aria-hidden="true"><use href="#i-top"/></svg> Haut de page</a>
+          </div>
+        </div>
+      </div>
     </footer>
-    <script src="transition.js"></script>
-    <script src="schema-projets.js"></script>
+    <script src="assets/vendor/gsap.min.js" defer></script>
+    <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+    <script src="assets/vendor/SplitText.min.js" defer></script>
+    <script src="assets/vendor/lenis.min.js" defer></script>
+    <script src="main.js" defer></script>
+    <script src="schema-projets.js" defer></script>
   </body>
 </html>
