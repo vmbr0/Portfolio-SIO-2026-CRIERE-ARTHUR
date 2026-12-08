@@ -1313,13 +1313,16 @@ p {
   transition: border-color 0.3s, background 0.3s, box-shadow 0.3s;
 }
 .trace-rail a span {
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--panel);
+  border: 1px solid var(--line);
   opacity: 0;
   transform: translateX(-6px);
   transition: opacity 0.3s, transform 0.4s var(--ease-out), color 0.3s;
 }
 .trace-rail:hover a span,
-.trace-rail a:focus-visible span,
-.trace-rail a.is-current span {
+.trace-rail a:focus-visible span {
   opacity: 1;
   transform: none;
 }
