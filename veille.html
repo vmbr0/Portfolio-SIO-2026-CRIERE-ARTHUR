@@ -3,291 +3,246 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Veille technologique — Arthur CRIERE</title>
-    <meta
-      name="description"
-      content="Veille technologique d’Arthur CRIERE : la virtualisation après le rachat de VMware par Broadcom, les alternatives (Proxmox VE, Hyper-V) et les méthodes de migration."
-    />
+    <title>Veille technologique : la virtualisation après VMware — Arthur CRIERE</title>
+    <meta name="description" content="Veille d’Arthur CRIERE sur la virtualisation après le rachat de VMware : alternatives (Proxmox VE, Hyper-V) et méthodes de migration." />
     <link rel="canonical" href="https://vmbr0.github.io/Portfolio-SIO-2026-CRIERE-ARTHUR/veille.html" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="fr_FR" />
     <meta property="og:site_name" content="Portfolio d’Arthur CRIERE" />
-    <meta property="og:title" content="Veille technologique — Arthur CRIERE" />
-    <meta
-      property="og:description"
-      content="Veille technologique d’Arthur CRIERE : la virtualisation après le rachat de VMware par Broadcom, les alternatives (Proxmox VE, Hyper-V) et les méthodes de migration."
-    />
+    <meta property="og:title" content="Veille technologique : la virtualisation après VMware — Arthur CRIERE" />
+    <meta property="og:description" content="Veille d’Arthur CRIERE sur la virtualisation après le rachat de VMware : alternatives (Proxmox VE, Hyper-V) et méthodes de migration." />
     <meta property="og:url" content="https://vmbr0.github.io/Portfolio-SIO-2026-CRIERE-ARTHUR/veille.html" />
     <meta property="og:image" content="https://vmbr0.github.io/Portfolio-SIO-2026-CRIERE-ARTHUR/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#10151b" />
+    <meta name="theme-color" content="#0a0e13" />
     <link rel="icon" href="icon.svg" />
+    <script>matchMedia("(prefers-reduced-motion: reduce)").matches||(document.documentElement.classList.add("preload"),setTimeout(()=>document.documentElement.classList.remove("preload"),2500))</script>
+    <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="style.css" />
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://vmbr0.github.io/Portfolio-SIO-2026-CRIERE-ARTHUR/"}, {"@type": "ListItem", "position": 2, "name": "L’après-VMware", "item": "https://vmbr0.github.io/Portfolio-SIO-2026-CRIERE-ARTHUR/veille.html"}]}</script>
   </head>
-  <body>
+  <body class="page-detail">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+<symbol id="i-out" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5zM3 13l9 5 9-5M3 17l9 5 9-5"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></symbol>
+<symbol id="i-git" viewBox="0 0 24 24"><path d="M6 3v12M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 9a9 9 0 0 1-9 9"/></symbol>
+<symbol id="i-top" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+</svg>
     <a class="skip" href="#main">Aller au contenu</a>
-    <header>
+    <header class="site-header">
       <div class="bar">
-        <a class="brand" href="index.html" aria-label="Arthur CRIERE, accueil"
-          ><b>AC<span>.</span></b
-          ><i></i>Portfolio</a
-        >
-        <nav aria-label="Navigation principale">
-          <a href="index.html#projets">Projets</a><a href="index.html#competences">Compétences</a
-          ><a href="index.html#parcours">Parcours</a><a href="veille.html" aria-current="page">Veille</a>
-        </nav>
-        <a class="dossier" href="index.html#dossier">Dossier E5</a>
+        <a class="brand" href="index.html" aria-label="Arthur CRIERE, accueil"><span class="brand-mark" aria-hidden="true">AC</span><span class="brand-name">Arthur CRIERE<small>BTS SIO · SISR</small></span></a>
+        <nav class="site-nav" aria-label="Navigation principale"><a href="index.html#projets">Projets</a><a href="index.html#competences">Compétences</a><a href="index.html#parcours">Parcours</a><a href="veille.html" aria-current="page">Veille</a></nav>
+        <a class="btn btn-sm" href="index.html#dossier">Dossier E5 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
+      <div class="progress" aria-hidden="true"></div>
     </header>
-    <main class="detail" id="main">
-      <a class="backlink" href="index.html#veille">‹ Retour à l’accueil</a>
-      <div class="eyebrow"><i></i>VEILLE TECHNOLOGIQUE · 2025 — 2026</div>
-      <h1>L’après-VMware<span>.</span></h1>
-      <p class="lead">
-        Depuis le rachat de VMware par Broadcom, les entreprises revoient leur virtualisation. Je suis les alternatives
-        et les méthodes de migration.
-      </p>
-      <div class="tags">Virtualisation · VMware · Proxmox VE · Hyper-V · KVM</div>
-      <div class="detailgrid">
-        <div>
-          <h2>Pourquoi ce sujet</h2>
-          <p>
+    <main id="main">
+      <section class="detail-hero">
+        <a class="backlink" href="index.html#veille"><svg class="ico" aria-hidden="true"><use href="#i-arrow-left"/></svg> Retour à l’accueil</a>
+        <h1 class="nameplate" data-split>L’après-VMware<span class="dot">.</span></h1>
+        <p class="lede" data-intro>Depuis le rachat de VMware par Broadcom, les entreprises revoient leur virtualisation. Je suis les alternatives
+        et les méthodes de migration.</p>
+        <div class="detail-meta" data-intro><span class="type">Veille technologique</span><span>2025 — 2026</span></div>
+        <div data-intro><ul class="chips"><li>Virtualisation</li><li>VMware</li><li>Proxmox VE</li><li>Hyper-V</li><li>KVM</li></ul></div>
+      </section>
+      <div class="detail-body">
+        
+        <div class="detailgrid">
+          <article class="prose" data-prose><h2>Pourquoi ce sujet</h2>
+<p>
             La virtualisation est au cœur de mon option SISR. En formation, je crée et duplique des machines sous
             Hyper-V. Pendant mon stage, j’ai administré un VPS sous Debian 13. Or le marché des hyperviseurs change
             brutalement depuis que Broadcom a repris VMware, leader historique du secteur. Comprendre ces changements
             m’aide à savoir quels outils les entreprises utiliseront demain.
           </p>
-          <p class="question">
-            <strong>Ma problématique :</strong> quelles alternatives à VMware s’offrent à une PME, et comment migrer ses
+<p class="question">
+<strong>Ma problématique :</strong> quelles alternatives à VMware s’offrent à une PME, et comment migrer ses
             machines virtuelles sans interrompre le service ?
           </p>
-          <h2>Chronologie</h2>
-          <ol class="watch">
-            <li>
-              <time datetime="2022-05">Mai 2022</time>
-              <div>
-                <h3>Annonce du rachat</h3>
-                <p>
+<h2>Chronologie</h2>
+<ol class="watch">
+<li>
+<time datetime="2022-05">Mai 2022</time>
+<div>
+<h3>Annonce du rachat</h3>
+<p>
                   Broadcom annonce l’acquisition de VMware pour 61 milliards de dollars. L’opération est finalisée en
                   novembre 2023.
                 </p>
-              </div>
-            </li>
-            <li>
-              <time datetime="2024">2024</time>
-              <div>
-                <h3>Fin des licences perpétuelles</h3>
-                <p>
+</div>
+</li>
+<li>
+<time datetime="2024">2024</time>
+<div>
+<h3>Fin des licences perpétuelles</h3>
+<p>
                   VMware passe entièrement à l’abonnement et regroupe ses produits dans quelques offres, autour de
                   VMware Cloud Foundation.
                 </p>
-              </div>
-            </li>
-            <li>
-              <time datetime="2025-04">Avril 2025</time>
-              <div>
-                <h3>Minimum de 72 cœurs</h3>
-                <p>
+</div>
+</li>
+<li>
+<time datetime="2025-04">Avril 2025</time>
+<div>
+<h3>Minimum de 72 cœurs</h3>
+<p>
                   Toute nouvelle licence doit couvrir au moins 72 cœurs, contre 16 auparavant. Les petites
                   infrastructures sont les plus pénalisées.
                 </p>
-              </div>
-            </li>
-            <li>
-              <time datetime="2025-05">Mai 2025</time>
-              <div>
-                <h3>Des factures multipliées par dix</h3>
-                <p>
+</div>
+</li>
+<li>
+<time datetime="2025-05">Mai 2025</time>
+<div>
+<h3>Des factures multipliées par dix</h3>
+<p>
                   L’observatoire européen ECCO relève des hausses de prix souvent proches de 1 000 %. L’université de
                   Lille a vu son budget VMware multiplié par 12 avant négociation.
                 </p>
-              </div>
-            </li>
-            <li>
-              <time datetime="2025-08-05">5 août 2025</time>
-              <div>
-                <h3>Proxmox VE 9.0</h3>
-                <p>
+</div>
+</li>
+<li>
+<time datetime="2025-08-05">5 août 2025</time>
+<div>
+<h3>Proxmox VE 9.0</h3>
+<p>
                   L’hyperviseur open source passe sur Debian 13 « Trixie », la même base que le serveur que j’ai
                   administré en stage.
                 </p>
-              </div>
-            </li>
-            <li>
-              <time datetime="2025-08">Fin août 2025</time>
-              <div>
-                <h3>Microsoft facilite le passage à Hyper-V</h3>
-                <p>
+</div>
+</li>
+<li>
+<time datetime="2025-08">Fin août 2025</time>
+<div>
+<h3>Microsoft facilite le passage à Hyper-V</h3>
+<p>
                   Une extension gratuite de Windows Admin Center, VM Conversion, convertit sans agent les VM VMware en
                   VM Hyper-V.
                 </p>
-              </div>
-            </li>
-            <li>
-              <time datetime="2025-12-04">4 décembre 2025</time>
-              <div>
-                <h3>Proxmox Datacenter Manager 1.0</h3>
-                <p>
+</div>
+</li>
+<li>
+<time datetime="2025-12-04">4 décembre 2025</time>
+<div>
+<h3>Proxmox Datacenter Manager 1.0</h3>
+<p>
                   Une console unique pour superviser et mettre à jour plusieurs clusters Proxmox. Il manquait cet outil
                   pour rivaliser avec vCenter.
                 </p>
-              </div>
-            </li>
-            <li>
-              <time datetime="2026-03-19">19 mars 2026</time>
-              <div>
-                <h3>Plainte européenne</h3>
-                <p>
+</div>
+</li>
+<li>
+<time datetime="2026-03-19">19 mars 2026</time>
+<div>
+<h3>Plainte européenne</h3>
+<p>
                   Broadcom ayant mis fin à son programme de partenaires cloud en Europe en janvier, l’association CISPE
                   saisit la Commission européenne et réclame des mesures provisoires.
                 </p>
-              </div>
-            </li>
-            <li>
-              <time datetime="2026-05-21">21 mai 2026</time>
-              <div>
-                <h3>Proxmox VE 9.2</h3>
-                <p>Arrivée d’un répartiteur de charge dynamique entre les nœuds du cluster et du noyau Linux 7.0.</p>
-              </div>
-            </li>
-            <li>
-              <time datetime="2026-08">Août 2026</time>
-              <div>
-                <h3>Fin de support de Proxmox VE 8</h3>
-                <p>Plus aucun correctif de sécurité : les administrateurs doivent passer à la version 9.</p>
-              </div>
-            </li>
-            <li>
-              <time datetime="2026-11-25">25 novembre 2026</time>
-              <div>
-                <h3>Proxmox VE 9.3</h3>
-                <p>
+</div>
+</li>
+<li>
+<time datetime="2026-05-21">21 mai 2026</time>
+<div>
+<h3>Proxmox VE 9.2</h3>
+<p>Arrivée d’un répartiteur de charge dynamique entre les nœuds du cluster et du noyau Linux 7.0.</p>
+</div>
+</li>
+<li>
+<time datetime="2026-08">Août 2026</time>
+<div>
+<h3>Fin de support de Proxmox VE 8</h3>
+<p>Plus aucun correctif de sécurité : les administrateurs doivent passer à la version 9.</p>
+</div>
+</li>
+<li>
+<time datetime="2026-11-25">25 novembre 2026</time>
+<div>
+<h3>Proxmox VE 9.3</h3>
+<p>
                   Gestion centralisée des chemins d’accès au stockage SAN et identifiant unique des VM, conservé lors
                   des migrations et des restaurations.
                 </p>
-              </div>
-            </li>
-          </ol>
-          <h2>Ce que j’en retiens</h2>
-          <h3>Dépendre d’un seul éditeur coûte cher</h3>
-          <p>
+</div>
+</li>
+</ol>
+<h2>Ce que j’en retiens</h2>
+<h3>Dépendre d’un seul éditeur coûte cher</h3>
+<p>
             Un changement de licence décidé par l’éditeur peut multiplier un budget du jour au lendemain. Tenir un
             inventaire précis du parc (nombre d’hôtes, de cœurs, de VM) devient indispensable pour chiffrer les options.
           </p>
-          <h3>Les alternatives sont désormais crédibles</h3>
-          <p>
-            <strong>Proxmox VE</strong> repose sur KVM et Debian. Le cluster, la haute disponibilité, le stockage Ceph
+<h3>Les alternatives sont désormais crédibles</h3>
+<p>
+<strong>Proxmox VE</strong> repose sur KVM et Debian. Le cluster, la haute disponibilité, le stockage Ceph
             et la sauvegarde sont inclus sans licence supplémentaire. <strong>Hyper-V</strong> est déjà fourni avec
             Windows Server et dispose maintenant d’un outil de conversion gratuit. D’autres solutions existent, comme
             XCP-ng ou Nutanix.
           </p>
-          <h3>Une migration se prépare</h3>
-          <p>
+<h3>Une migration se prépare</h3>
+<p>
             Les entreprises migrent par étapes plutôt que d’un seul coup. Avant de basculer, il faut inventorier les VM,
             sauvegarder et tester la restauration, puis prévoir une période où les deux plateformes fonctionnent en
             parallèle. Sous Proxmox, les VM Windows ont aussi besoin des pilotes VirtIO pour démarrer correctement.
           </p>
-          <h3>Le lien avec ma formation</h3>
-          <p>
+<h3>Le lien avec ma formation</h3>
+<p>
             Cette veille relie plusieurs de mes réalisations : la virtualisation sous Hyper-V, l’administration de
             Debian et l’inventaire du parc. Prochaine étape : installer Proxmox VE en laboratoire et y migrer une VM
             créée sous Hyper-V.
-          </p>
-        </div>
-        <aside>
-          <h3>Méthode de veille</h3>
-          <p class="skill">
-            <strong>Flux RSS</strong><br />Le Monde Informatique, IT-Connect, Next et The Register, regroupés dans un
+          </p></article>
+          <aside class="side-card" data-reveal><h2>Méthode de veille</h2>
+<p class="skill"><span>
+<strong>Flux RSS</strong><br/>Le Monde Informatique, IT-Connect, Next et The Register, regroupés dans un
             lecteur de flux.
-          </p>
-          <p class="skill">
-            <strong>Sources officielles</strong><br />Annonces de Proxmox (forum et lettre d’information) et blog
+          </span></p>
+<p class="skill"><span>
+<strong>Sources officielles</strong><br/>Annonces de Proxmox (forum et lettre d’information) et blog
             Windows Server de Microsoft.
-          </p>
-          <p class="skill">
-            <strong>Alertes</strong><br />Alertes sur les mots-clés « VMware Broadcom » et « Proxmox ».
-          </p>
-          <p class="skill">
-            <strong>Rythme</strong><br />Lecture chaque semaine, puis mise à jour de cette page avec les faits datés.
-          </p>
-          <h3>Compétence E5</h3>
-          <p class="skill">
-            <strong>Organiser son développement professionnel</strong><br />Mettre en place une veille et en exploiter
+          </span></p>
+<p class="skill"><span>
+<strong>Alertes</strong><br/>Alertes sur les mots-clés « VMware Broadcom » et « Proxmox ».
+          </span></p>
+<p class="skill"><span>
+<strong>Rythme</strong><br/>Lecture chaque semaine, puis mise à jour de cette page avec les faits datés.
+          </span></p>
+<h2>Compétence E5</h2>
+<p class="skill"><span>
+<strong>Organiser son développement professionnel</strong><br/>Mettre en place une veille et en exploiter
             les résultats.
-          </p>
-          <h3>Sources</h3>
-          <a
-            class="doc"
-            href="https://next.ink/194363/cispe-veut-faire-annuler-rachat-de-vmware-par-broadcom/"
-            target="_blank"
-            rel="noopener"
-            >Next · Le CISPE conteste le rachat<span aria-hidden="true">↗</span></a
-          ><a
-            class="doc"
-            href="https://www.lemondeinformatique.fr/publi_info/lire-rachat-de-vmware-par-broadcom-comment-maitriser-les-couts-et-optimiser-votre-strategie-lors-des-renouvellements-1317.html"
-            target="_blank"
-            rel="noopener"
-            >Le Monde Informatique · Rachat et licences<span aria-hidden="true">↗</span></a
-          ><a
-            class="doc"
-            href="https://www.lemondeinformatique.fr/actualites/lire-broadcom-durcit-sa-politique-sur-les-licences-vmware-96406.html"
-            target="_blank"
-            rel="noopener"
-            >Le Monde Informatique · Minimum de 72 cœurs<span aria-hidden="true">↗</span></a
-          ><a
-            class="doc"
-            href="https://www.lemondeinformatique.fr/actualites/lire-licences-vmware-broadcom-ne-relache-pas-la-pression-96924.html"
-            target="_blank"
-            rel="noopener"
-            >Le Monde Informatique · Observatoire ECCO<span aria-hidden="true">↗</span></a
-          ><a
-            class="doc"
-            href="https://www.proxmox.com/en/about/press-releases/proxmox-virtual-environment-9-0"
-            target="_blank"
-            rel="noopener"
-            >Proxmox · Version 9.0<span aria-hidden="true">↗</span></a
-          ><a
-            class="doc"
-            href="https://learn.microsoft.com/en-us/windows-server/manage/windows-admin-center/use/vm-conversion-extension-overview"
-            target="_blank"
-            rel="noopener"
-            >Microsoft · Extension VM Conversion<span aria-hidden="true">↗</span></a
-          ><a
-            class="doc"
-            href="https://proxmox.com/en/about/company-details/press-releases/proxmox-datacenter-manager-1-0"
-            target="_blank"
-            rel="noopener"
-            >Proxmox · Datacenter Manager 1.0<span aria-hidden="true">↗</span></a
-          ><a class="doc" href="https://www.cispe.cloud/?p=25724" target="_blank" rel="noopener"
-            >CISPE · Plainte du 19 mars 2026<span aria-hidden="true">↗</span></a
-          ><a
-            class="doc"
-            href="https://www.proxmox.com/en/news/press-releases/proxmox-virtual-environment-9-2"
-            target="_blank"
-            rel="noopener"
-            >Proxmox · Version 9.2<span aria-hidden="true">↗</span></a
-          ><a
-            class="doc"
-            href="https://proxmox.com/en/about/company-details/press-releases/proxmox-virtual-environment-9-3"
-            target="_blank"
-            rel="noopener"
-            >Proxmox · Version 9.3<span aria-hidden="true">↗</span></a
-          ><a
-            class="doc"
-            href="https://www.veeam.com/blog/vmware-to-proxmox-migration.html"
-            target="_blank"
-            rel="noopener"
-            >Veeam · Migrer vers Proxmox<span aria-hidden="true">↗</span></a
-          >
-        </aside>
+          </span></p>
+<h2>Sources</h2>
+<a class="doc" data-reveal="" href="https://next.ink/194363/cispe-veut-faire-annuler-rachat-de-vmware-par-broadcom/" rel="noopener" target="_blank"><span class="doc-ico"><svg aria-hidden="true" class="ico"><use href="#i-link"></use></svg></span><span>Next · Le CISPE conteste le rachat<span class="doc-kind">Source externe<span class="sr"> (nouvel onglet)</span></span></span><span class="go"><svg aria-hidden="true" class="ico"><use href="#i-out"></use></svg></span></a><a class="doc" data-reveal="" href="https://www.lemondeinformatique.fr/publi_info/lire-rachat-de-vmware-par-broadcom-comment-maitriser-les-couts-et-optimiser-votre-strategie-lors-des-renouvellements-1317.html" rel="noopener" target="_blank"><span class="doc-ico"><svg aria-hidden="true" class="ico"><use href="#i-link"></use></svg></span><span>Le Monde Informatique · Rachat et licences<span class="doc-kind">Source externe<span class="sr"> (nouvel onglet)</span></span></span><span class="go"><svg aria-hidden="true" class="ico"><use href="#i-out"></use></svg></span></a><a class="doc" data-reveal="" href="https://www.lemondeinformatique.fr/actualites/lire-broadcom-durcit-sa-politique-sur-les-licences-vmware-96406.html" rel="noopener" target="_blank"><span class="doc-ico"><svg aria-hidden="true" class="ico"><use href="#i-link"></use></svg></span><span>Le Monde Informatique · Minimum de 72 cœurs<span class="doc-kind">Source externe<span class="sr"> (nouvel onglet)</span></span></span><span class="go"><svg aria-hidden="true" class="ico"><use href="#i-out"></use></svg></span></a><a class="doc" data-reveal="" href="https://www.lemondeinformatique.fr/actualites/lire-licences-vmware-broadcom-ne-relache-pas-la-pression-96924.html" rel="noopener" target="_blank"><span class="doc-ico"><svg aria-hidden="true" class="ico"><use href="#i-link"></use></svg></span><span>Le Monde Informatique · Observatoire ECCO<span class="doc-kind">Source externe<span class="sr"> (nouvel onglet)</span></span></span><span class="go"><svg aria-hidden="true" class="ico"><use href="#i-out"></use></svg></span></a><a class="doc" data-reveal="" href="https://www.proxmox.com/en/about/press-releases/proxmox-virtual-environment-9-0" rel="noopener" target="_blank"><span class="doc-ico"><svg aria-hidden="true" class="ico"><use href="#i-link"></use></svg></span><span>Proxmox · Version 9.0<span class="doc-kind">Source externe<span class="sr"> (nouvel onglet)</span></span></span><span class="go"><svg aria-hidden="true" class="ico"><use href="#i-out"></use></svg></span></a><a class="doc" data-reveal="" href="https://learn.microsoft.com/en-us/windows-server/manage/windows-admin-center/use/vm-conversion-extension-overview" rel="noopener" target="_blank"><span class="doc-ico"><svg aria-hidden="true" class="ico"><use href="#i-link"></use></svg></span><span>Microsoft · Extension VM Conversion<span class="doc-kind">Source externe<span class="sr"> (nouvel onglet)</span></span></span><span class="go"><svg aria-hidden="true" class="ico"><use href="#i-out"></use></svg></span></a><a class="doc" data-reveal="" href="https://proxmox.com/en/about/company-details/press-releases/proxmox-datacenter-manager-1-0" rel="noopener" target="_blank"><span class="doc-ico"><svg aria-hidden="true" class="ico"><use href="#i-link"></use></svg></span><span>Proxmox · Datacenter Manager 1.0<span class="doc-kind">Source externe<span class="sr"> (nouvel onglet)</span></span></span><span class="go"><svg aria-hidden="true" class="ico"><use href="#i-out"></use></svg></span></a><a class="doc" data-reveal="" href="https://www.cispe.cloud/?p=25724" rel="noopener" target="_blank"><span class="doc-ico"><svg aria-hidden="true" class="ico"><use href="#i-link"></use></svg></span><span>CISPE · Plainte du 19 mars 2026<span class="doc-kind">Source externe<span class="sr"> (nouvel onglet)</span></span></span><span class="go"><svg aria-hidden="true" class="ico"><use href="#i-out"></use></svg></span></a><a class="doc" data-reveal="" href="https://www.proxmox.com/en/news/press-releases/proxmox-virtual-environment-9-2" rel="noopener" target="_blank"><span class="doc-ico"><svg aria-hidden="true" class="ico"><use href="#i-link"></use></svg></span><span>Proxmox · Version 9.2<span class="doc-kind">Source externe<span class="sr"> (nouvel onglet)</span></span></span><span class="go"><svg aria-hidden="true" class="ico"><use href="#i-out"></use></svg></span></a><a class="doc" data-reveal="" href="https://proxmox.com/en/about/company-details/press-releases/proxmox-virtual-environment-9-3" rel="noopener" target="_blank"><span class="doc-ico"><svg aria-hidden="true" class="ico"><use href="#i-link"></use></svg></span><span>Proxmox · Version 9.3<span class="doc-kind">Source externe<span class="sr"> (nouvel onglet)</span></span></span><span class="go"><svg aria-hidden="true" class="ico"><use href="#i-out"></use></svg></span></a><a class="doc" data-reveal="" href="https://www.veeam.com/blog/vmware-to-proxmox-migration.html" rel="noopener" target="_blank"><span class="doc-ico"><svg aria-hidden="true" class="ico"><use href="#i-link"></use></svg></span><span>Veeam · Migrer vers Proxmox<span class="doc-kind">Source externe<span class="sr"> (nouvel onglet)</span></span></span><span class="go"><svg aria-hidden="true" class="ico"><use href="#i-out"></use></svg></span></a></aside>
+        </div>
+        
       </div>
     </main>
-    <footer>
-      <span>Arthur CRIERE · <a href="https://github.com/vmbr0" rel="me">GitHub</a></span
-      ><span>BTS SIO · SISR &nbsp; / &nbsp; Session 2027</span>
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p class="footer-name nameplate" aria-hidden="true">Arthur CRIERE</p>
+        <div class="footer-row">
+          <p>Arthur CRIERE · BTS SIO option SISR · Lycée Robert-Schuman, Metz · Session 2027</p>
+          <div class="footer-links">
+            <a href="https://github.com/vmbr0" rel="me"><svg class="ico" aria-hidden="true"><use href="#i-git"/></svg> GitHub</a>
+            <a href="index.html#dossier"><svg class="ico" aria-hidden="true"><use href="#i-file"/></svg> Dossier E5</a>
+            <a href="#main" data-top><svg class="ico" aria-hidden="true"><use href="#i-top"/></svg> Haut de page</a>
+          </div>
+        </div>
+      </div>
     </footer>
-    <script src="transition.js"></script>
+    <script src="assets/vendor/gsap.min.js" defer></script>
+    <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+    <script src="assets/vendor/SplitText.min.js" defer></script>
+    <script src="assets/vendor/lenis.min.js" defer></script>
+    <script src="main.js" defer></script>
   </body>
 </html>
