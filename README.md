@@ -14,7 +14,7 @@ Réalisations de formation et de stage, compétences du bloc 1, veille technolog
 | `main.js` | Animations (GSAP, ScrollTrigger, SplitText, Lenis), filtre, aperçu des projets, rail de navigation |
 | `schema-projets.css` / `schema-projets.js` | Simulations interactives des fiches |
 | `assets/fonts/`, `assets/vendor/` | Polices Archivo et JetBrains Mono, bibliothèques JavaScript (aucune dépendance externe) |
-| `docs/` | Justificatifs PDF du dossier E5 (voir `docs/LISEZMOI.md`) |
+| Justificatifs E5 | Hébergés sur Google Drive (lecture seule, accès par lien) |
 | `sitemap.xml`, `og-image.png` | Référencement et aperçu de partage |
 | `PRODUCT.md`, `DESIGN.md` | Contexte du produit et système visuel |
 
