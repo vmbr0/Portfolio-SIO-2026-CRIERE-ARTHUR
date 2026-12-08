@@ -522,3 +522,26 @@
 .lab-snmp .wan {
   overflow: visible;
 }
+.lab .sh0,
+.lab .sh1,
+.lab .sh2 {
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.lab[data-mode="0"] .sh0,
+.lab[data-mode="1"] .sh1,
+.lab[data-mode="2"] .sh2 {
+  opacity: 1;
+}
+.lab[data-mode="0"] .fade0,
+.lab[data-mode="1"] .fade1,
+.lab[data-mode="2"] .fade2 {
+  opacity: 0.25;
+}
+.lab .circuit {
+  transition: opacity 0.3s;
+}
+.lab-pct {
+  fill: var(--ink);
+  font: 700 11px var(--mono, monospace);
+}

@@ -59,27 +59,35 @@
 <figcaption><strong>Une adresse, deux répartiteurs, deux serveurs</strong><span class="lab-tag">Simulation interactive</span></figcaption>
 <div class="lab-screen">
 <svg aria-label="Client, adresse IP virtuelle, deux HAProxy et deux serveurs web" class="wan" role="img" viewBox="0 0 348 157">
-<path class="circuit" d="M38 78 L150 36"/><path class="circuit" d="M38 78 L150 120"/>
-<path class="circuit" d="M150 36 L300 36"/><path class="circuit" d="M150 36 L300 120"/>
-<path class="circuit" d="M150 120 L300 36"/><path class="circuit" d="M150 120 L300 120"/>
-<path class="dash c0 c2" d="M38 78 L150 36"/><path class="dash c0 c2" d="M150 36 L300 36"/><path class="dash c0" d="M150 36 L300 120"/>
-<path class="dash c1" d="M38 78 L150 120"/><path class="dash c1" d="M150 120 L300 36"/><path class="dash c1" d="M150 120 L300 120"/>
+<path class="circuit" d="M38 78 L140 36"/><path class="circuit" d="M38 78 L140 120"/>
+<path class="circuit fade1 fade2" d="M180 36 Q236 36 262 36"/><path class="circuit fade1 fade2" d="M180 36 Q236 78 262 120"/>
+<path class="circuit fade0 fade2" d="M180 120 Q236 78 262 36"/><path class="circuit fade0 fade2" d="M180 120 Q236 120 262 120"/>
+<path class="dash c0 c2" d="M38 78 L140 36"/><path class="dash c0 c2" d="M180 36 Q236 36 262 36"/><path class="dash c0" d="M180 36 Q236 78 262 120"/>
+<path class="dash c1" d="M38 78 L140 120"/><path class="dash c1" d="M180 120 Q236 78 262 36"/><path class="dash c1" d="M180 120 Q236 120 262 120"/>
 <g class="router" transform="translate(38 78)"><rect height="28" rx="6" width="56" x="-28" y="-14"/><text text-anchor="middle" y="4">Client</text></g>
 <g class="router hot0 hot2 dim1" transform="translate(150 36)"><rect height="28" rx="6" width="80" x="-40" y="-14"/><text text-anchor="middle" y="4">HAPROXY1</text></g>
-<g class="router hot1" transform="translate(150 120)"><rect height="28" rx="6" width="80" x="-40" y="-14"/><text text-anchor="middle" y="4">HAPROXY2</text></g>
+<g class="router hot1 dim0 dim2" transform="translate(150 120)"><rect height="28" rx="6" width="80" x="-40" y="-14"/><text text-anchor="middle" y="4">HAPROXY2</text></g>
 <g class="router" transform="translate(300 36)"><rect height="28" rx="6" width="76" x="-38" y="-14"/><text text-anchor="middle" y="4">SERWEB1</text></g>
 <g class="router dim2" transform="translate(300 120)"><rect height="28" rx="6" width="76" x="-38" y="-14"/><text text-anchor="middle" y="4">SERWEB2</text></g>
+<text class="lab-label sh0 sh2" x="150" y="12" text-anchor="middle">actif · MASTER</text>
+<text class="lab-label sh0 sh2" x="150" y="150" text-anchor="middle">secours · BACKUP</text>
+<text class="lab-label sh1" x="150" y="12" text-anchor="middle">FAULT</text>
+<text class="lab-label sh1" x="150" y="150" text-anchor="middle">actif · MASTER</text>
+<text class="lab-pct sh0 sh1" x="300" y="64" text-anchor="middle">50 %</text>
+<text class="lab-pct sh0 sh1" x="300" y="148" text-anchor="middle">50 %</text>
+<text class="lab-pct sh2" x="300" y="64" text-anchor="middle">100 %</text>
+<text class="lab-label sh2" x="300" y="148" text-anchor="middle">DOWN</text>
 </svg>
 <div class="vip">IP virtuelle <b>192.168.4.104</b> <span class="when m0 m2">portée par HAPROXY1 (priorité 150)</span><span class="when m1">reprise par HAPROXY2 (priorité 100)</span></div>
 </div>
 <div aria-label="Une adresse, deux répartiteurs, deux serveurs" class="lab-controls" role="group">
 <button aria-pressed="true" data-mode="0" type="button">Fonctionnement normal</button><button aria-pressed="false" data-mode="1" type="button">Arrêter HAProxy sur HAPROXY1</button><button aria-pressed="false" data-mode="2" type="button">Couper Apache sur SERWEB2</button>
 </div>
-<p class="lab-readout" role="status">HAPROXY1 porte l’adresse virtuelle et répartit les requêtes en round-robin entre SERWEB1 et SERWEB2.</p>
+<p class="lab-readout" role="status">HAPROXY1 porte l’adresse virtuelle et répartit en round-robin : une requête sur deux pour chaque serveur (50 / 50). HAPROXY2 attend en secours.</p>
 <script class="lab-states" type="application/json">
-["HAPROXY1 porte l’adresse virtuelle et répartit les requêtes en round-robin entre SERWEB1 et SERWEB2.",
- "Keepalived passe HAPROXY1 en FAULT : HAPROXY2 devient MASTER, reprend 192.168.4.104 et le site SLAM répond toujours HTTP 200.",
- "Le contrôle de santé marque SERWEB2 DOWN : HAProxy n’envoie plus les requêtes qu’à SERWEB1, puis le réintègre à son retour."]
+["HAPROXY1 porte l’adresse virtuelle et répartit en round-robin : une requête sur deux pour chaque serveur (50 / 50). HAPROXY2 attend en secours.",
+ "Keepalived passe HAPROXY1 en FAULT : HAPROXY2 devient MASTER, reprend 192.168.4.104 et garde le partage 50 / 50. Le site SLAM répond toujours HTTP 200.",
+ "Le contrôle de santé marque SERWEB2 DOWN : HAProxy envoie 100 % des requêtes à SERWEB1, puis réintègre SERWEB2 à son retour."]
 </script>
 </figure>
         <div class="detailgrid">
